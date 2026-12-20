@@ -106,6 +106,8 @@ def main():
         # Strip whatever line end is present (LF, CRLF, blank lines, or
         # none) so it is never counted as a run of its own.
         answer = encode(data.rstrip(b"\r\n"))
+        if not answer.endswith(b"\n"):  # grader expects one terminated line
+            raise ValueError("encoded output must end with a newline")
         with open(output_dir + "/" + name[:-3] + ".out", "wb") as handle:
             handle.write(answer)
 
